@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/historial"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="32dp"
+        android:fontFamily="@font/orbitron"
+        android:text=""
+        android:textColor="#8A8181"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@id/display"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/display"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="32dp"
+        android:fontFamily="@font/orbitron"
+        android:text="0."
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="HardcodedText" />
+
+
+    <TableLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/display"
+        app:layout_constraintVertical_bias="0.885"
+        tools:ignore="TextSizeCheck">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <Button
+                android:id="@+id/b_log"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="logᵦ (a)"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_elv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="aᵇ"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_raiz"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="ᵇ√a"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_porc"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="%"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_signo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="+/-"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:rotation="0"
+                        android:rotationY="0"
+                        android:text="1"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b4"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="4"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+            </TableLayout>
+
+
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="2"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b5"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="5"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+
+            </TableLayout>
+
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="3"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b6"
+                        android:layout_width="61dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="6"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@android:color/darker_gray"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+            </TableLayout>
+
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b_mas"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/material_dynamic_neutral40"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:text="+"
+                        android:textColor="#FFFFFF"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+                </TableRow>
+
+                <TableRow
+                    android:layout_width="55dp"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b_por"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="*"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@color/material_dynamic_neutral40"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+            </TableLayout>
+
+            <TableLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b_menos"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="-"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@color/material_dynamic_neutral40"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/b_div"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="4dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/michroma"
+                        android:onClick="alPulsarTecla"
+                        android:padding="0dp"
+                        android:text="/"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@color/material_dynamic_neutral40"
+                        tools:ignore="HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+                </TableRow>
+
+            </TableLayout>
+
+
+        </TableRow>
+
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <Button
+                android:id="@+id/b7"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="7"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@android:color/darker_gray"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b8"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="8"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@android:color/darker_gray"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b9"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="9"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@android:color/darker_gray"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/Mem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="Mem"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#FF9800"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/clear"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="C"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="#FF5722"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="75dp">
+
+            <Button
+                android:id="@+id/b_elv_10"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="*10ᵇ"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/material_dynamic_neutral40"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b0"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="0"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@android:color/darker_gray"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_punto"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="."
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@android:color/darker_gray"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+            <Button
+                android:id="@+id/b_igual"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_weight="2.1"
+                android:fontFamily="@font/michroma"
+                android:onClick="alPulsarTecla"
+                android:padding="0dp"
+                android:text="="
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/black"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck,VisualLintButtonSize" />
+
+
+        </TableRow>
+
+    </TableLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
